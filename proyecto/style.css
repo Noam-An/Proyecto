@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root{
+  --stage: #0a0a0d;
+  --stage-2: #131318;
+  --curtain: #1c1620;
+  --blood: #b31942;
+  --blood-bright: #e63965;
+  --gold: #d4af37;
+  --gold-dim: #8a7326;
+  --ember: #2f8f7f;
+  --ink: #edeff2;
+  --ink-dim: #9a9aa5;
+  --line: #2a2a33;
+  --radius: 10px;
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  margin:0; padding:0;
+  background: radial-gradient(ellipse 120% 80% at 50% -10%, #1a1420 0%, var(--stage) 55%);
+  color: var(--ink);
+  font-family: 'Manrope', system-ui, sans-serif;
+  min-height:100vh;
+}
+
+.mono{ font-family:'JetBrains Mono', monospace; }
+
+h1,h2,h3,.display{
+  font-family:'Bebas Neue', sans-serif;
+  letter-spacing: 0.04em;
+  font-weight:400;
+  margin:0;
+}
+
+.eyebrow{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color: var(--gold);
+}
+
+a{ color:inherit; }
+
+/* ---------- layout shells ---------- */
+.wrap{ max-width: 1200px; margin:0 auto; padding: 20px 18px 60px; }
+
+.topbar{
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding-bottom:14px; margin-bottom:22px; border-bottom:1px solid var(--line);
+}
+.topbar .title{ font-size:38px; }
+.topbar .title span{ color: var(--blood-bright); }
+
+/* ---------- spotlight chair ---------- */
+.stage-hero{
+  position:relative;
+  display:flex; flex-direction:column; align-items:center;
+  padding: 34px 0 26px;
+  margin-bottom: 26px;
+}
+.spot{
+  position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+  width:520px; height:420px;
+  background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(212,175,55,.16), transparent 70%);
+  pointer-events:none;
+  animation: flicker 6s ease-in-out infinite;
+}
+@keyframes flicker{
+  0%,100%{ opacity:1; } 48%{ opacity:.85; } 50%{ opacity:1; } 76%{ opacity:.9; }
+}
+.chair-icon{ width:64px; height:64px; opacity:.9; }
+.chair-icon path{ stroke: var(--gold); }
+
+.status-line{
+  font-family:'JetBrains Mono', monospace;
+  font-size: 13px; color: var(--ink-dim); margin-top:8px;
+  text-align:center;
+}
+.status-line strong{ color: var(--ink); }
+
+/* ---------- timer ---------- */
+.timer{
+  font-family:'JetBrains Mono', monospace;
+  font-size: 88px; font-weight:700; line-height:1;
+  color: var(--ink);
+  text-shadow: 0 0 30px rgba(230,57,101,.35);
+  transition: color .2s;
+}
+.timer.low{ color: var(--blood-bright); }
+
+/* ---------- seat grid ---------- */
+.seats{
+  display:grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr));
+  gap:10px;
+}
+.seat{
+  position:relative;
+  background: linear-gradient(180deg, var(--stage-2), var(--curtain));
+  border:1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 10px 10px;
+  text-align:center;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.seat.turn{
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 24px rgba(212,175,55,.35);
+  transform: translateY(-2px);
+}
+.seat.dead{
+  opacity:.35; filter:grayscale(1);
+}
+.seat.repechage{ border-color: var(--ember); }
+.seat .name{
+  font-weight:700; font-size:13px; margin-top:6px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.seat .lives{ font-size:15px; letter-spacing:2px; margin-top:4px; }
+.seat .flame{ color: var(--blood-bright); }
+.seat .cam{ position:absolute; top:6px; right:7px; font-size:11px; opacity:.7; }
+.seat .mystery-badge{
+  position:absolute; top:6px; left:7px; font-size:10px;
+  color: var(--gold); font-family:'JetBrains Mono',monospace;
+}
+.seat .orb{ font-size:10px; color: var(--gold); margin-top:2px; }
+
+/* ---------- pot ---------- */
+.pot-box{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  font-family:'JetBrains Mono', monospace; font-size:22px;
+  color: var(--gold);
+  border:1px dashed var(--gold-dim);
+  border-radius: var(--radius);
+  padding: 10px 18px;
+}
+
+/* ---------- buttons ---------- */
+button{
+  font-family:'Manrope', sans-serif; font-weight:700; font-size:13px;
+  border-radius: 8px; border:1px solid var(--line);
+  background: var(--stage-2); color: var(--ink);
+  padding: 10px 14px; cursor:pointer;
+  transition: transform .1s, background .15s, border-color .15s;
+}
+button:hover{ border-color: var(--ink-dim); }
+button:active{ transform: scale(.97); }
+button:disabled{ opacity:.4; cursor:not-allowed; }
+button.primary{ background: var(--blood); border-color: var(--blood); color:#fff; }
+button.primary:hover{ background: var(--blood-bright); }
+button.gold{ background: transparent; border-color: var(--gold-dim); color: var(--gold); }
+button.gold:hover{ border-color: var(--gold); }
+button.ghost{ background: transparent; }
+button.block{ width:100%; }
+
+input, select{
+  font-family:'Manrope', sans-serif; font-size:14px;
+  background: var(--stage-2); color: var(--ink);
+  border:1px solid var(--line); border-radius:8px; padding: 10px 12px;
+}
+
+/* ---------- panels ---------- */
+.panel{
+  background: rgba(255,255,255,.02);
+  border:1px solid var(--line); border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.panel h3{ font-size:20px; margin-bottom:10px; color: var(--gold); }
+.row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+@media (max-width: 860px){ .grid2{ grid-template-columns: 1fr; } }
+
+.log{
+  font-family:'JetBrains Mono', monospace; font-size:12px; color: var(--ink-dim);
+  max-height: 220px; overflow-y:auto;
+  display:flex; flex-direction:column-reverse; gap:4px;
+}
+
+.player-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  background: var(--stage-2); border:1px solid var(--line);
+  border-radius: 999px; padding: 6px 10px; font-size:12px;
+}
+.player-chip button{ padding:2px 8px; font-size:11px; border-radius:999px; }
+
+.reveal-banner{
+  text-align:center; padding: 30px 10px;
+  border:1px solid var(--gold); border-radius: var(--radius);
+  background: radial-gradient(ellipse at 50% 0%, rgba(212,175,55,.12), transparent 70%);
+  margin-bottom:20px;
+}
+.reveal-banner .display{ font-size:44px; color: var(--gold); }
+
+.badge{
+  display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px;
+  padding:3px 8px; border-radius:6px; border:1px solid var(--line); color: var(--ink-dim);
+}
+.badge.phase-playing{ border-color: var(--ember); color: var(--ember); }
+.badge.phase-fifty_fifty{ border-color: var(--gold); color: var(--gold); }
+.badge.phase-ended{ border-color: var(--blood-bright); color: var(--blood-bright); }
+
+::-webkit-scrollbar{ width:8px; }
+::-webkit-scrollbar-thumb{ background: var(--line); border-radius:4px; }
+
+/* ---------- join / vista personal del jugador ---------- */
+.join-card{
+  max-width: 420px; margin: 0 auto;
+  background: linear-gradient(180deg, var(--stage-2), var(--curtain));
+  border:1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 20px;
+}
+.avatar-grid{
+  display:grid; grid-template-columns: repeat(4, 1fr); gap:10px;
+  margin: 10px 0 16px;
+}
+.avatar-opt{
+  aspect-ratio:1; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; cursor:pointer;
+  background: var(--stage-2); border:2px solid var(--line);
+  transition: border-color .15s, transform .1s;
+}
+.avatar-opt.selected{ border-color: var(--gold); transform: scale(1.05); }
+.cam-toggle{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; margin-bottom:14px;
+}
+.cam-toggle.active{ border-color: var(--gold); color: var(--gold); }
+
+.my-card{
+  max-width: 420px; margin: 0 auto 18px;
+  text-align:center;
+  background: linear-gradient(180deg, var(--stage-2), var(--curtain));
+  border:1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 20px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.my-card.my-turn{
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 30px rgba(212,175,55,.3);
+}
+.my-avatar{
+  width:64px; height:64px; border-radius:50%; font-size:30px;
+  display:flex; align-items:center; justify-content:center;
+  background: var(--stage-2); border:1px solid var(--line);
+  margin: 0 auto 10px;
+}
+.my-status{
+  font-family:'JetBrains Mono', monospace; font-size:14px;
+  color: var(--gold); margin: 10px 0 14px;
+}
+.pass-list{
+  display:flex; flex-direction:column; gap:8px; margin-top:10px;
+}
+.pass-list button{ text-align:left; }

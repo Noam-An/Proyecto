@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Última Silla — Jugar</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap" style="max-width:520px;">
+
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Tu lugar en el juego</div>
+      <h1 class="title display">LA ÚLTIMA <span>SILLA</span></h1>
+    </div>
+  </div>
+
+  <!-- Pantalla de unirse -->
+  <div id="joinScreen" style="display:none;">
+    <div class="join-card">
+      <h3 style="margin-bottom:4px;">Sumate a la partida</h3>
+      <p class="status-line" style="text-align:left; margin-bottom:16px;">Elegí tu nombre y cómo te van a ver.</p>
+
+      <label style="font-size:12px; color:var(--ink-dim);">Tu nombre</label>
+      <input id="nameInput" placeholder="ej: Vale" style="width:100%; margin:6px 0 16px;" maxlength="24">
+
+      <button id="camToggle" class="cam-toggle" onclick="toggleCamPref()">📸 Voy a jugar con la cámara prendida</button>
+
+      <div id="avatarSection">
+        <p style="font-size:12px; color:var(--ink-dim); margin-bottom:0;">o elegí un avatar</p>
+        <div id="avatarGrid" class="avatar-grid"></div>
+      </div>
+
+      <button class="primary block" onclick="joinGame()">Entrar a la sala</button>
+      <div id="joinWarning" class="status-line" style="display:none; color:var(--blood-bright); margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Vista personal en el juego -->
+  <div id="gameScreen" style="display:none;">
+    <div id="myCard" class="my-card">
+      <div id="myAvatar" class="my-avatar">🎭</div>
+      <div id="myName" style="font-weight:700; font-size:18px;">—</div>
+      <div id="myLives" style="font-size:18px; margin-top:4px;">—</div>
+      <div id="myStatus" class="my-status">—</div>
+      <div id="myActions"></div>
+    </div>
+
+    <div id="questionBox" class="panel" style="display:none; text-align:center; border-color:var(--gold);">
+      <div class="eyebrow">Pregunta</div>
+      <div id="questionText" class="display" style="font-size:26px; margin:6px 0 10px;"></div>
+      <div id="questionOptions" class="row" style="justify-content:center;"></div>
+    </div>
+
+    <div class="panel" style="text-align:center;">
+      <div class="eyebrow" style="margin-bottom:6px;">En el juego</div>
+      <div id="globalStatus" class="status-line">—</div>
+      <div class="pot-box" style="margin-top:12px;">💰 <span id="potValue">0</span></div>
+    </div>
+
+    <div style="text-align:center; margin-top:6px;">
+      <button class="ghost" style="font-size:11px;" onclick="leaveSession()">¿No sos vos? Salir</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="/static/player.js"></script>
+</body>
+</html>

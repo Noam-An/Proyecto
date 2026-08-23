@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Última Silla — Pantalla</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">16 entran. Uno queda de pie.</div>
+      <h1 class="title display">LA ÚLTIMA <span>SILLA</span></h1>
+    </div>
+    <div id="phaseBadge" class="badge">—</div>
+  </div>
+
+  <div class="stage-hero">
+    <div class="spot"></div>
+    <svg class="chair-icon" viewBox="0 0 64 64" fill="none" stroke-width="2.2">
+      <path d="M16 8h32M20 8v24M44 8v24M20 32h24M20 32v20M44 32v20M20 52h24" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div id="turnLine" class="status-line">Esperando que empiece el juego...</div>
+    <div id="timer" class="timer mono">--</div>
+  </div>
+
+  <div id="questionBox" class="panel" style="display:none; text-align:center; border-color:var(--gold);">
+    <div class="eyebrow">Pregunta</div>
+    <div id="questionText" class="display" style="font-size:32px; margin:8px 0 12px;"></div>
+    <div id="questionOptions" class="row" style="justify-content:center;"></div>
+  </div>
+
+  <div id="revealBanner" style="display:none;" class="reveal-banner">
+    <div class="eyebrow">Revelación</div>
+    <div id="revealName" class="display">—</div>
+    <div class="status-line">tenía 3 vidas desde el inicio.</div>
+  </div>
+
+  <div id="fiftyBox" class="panel" style="display:none; text-align:center;">
+    <h3>🎲 50/50 — <span id="fiftyTargetName"></span></h3>
+    <div class="row" style="justify-content:center; margin-top:10px;">
+      <div id="optA" class="badge" style="font-size:16px; padding:10px 18px;">?</div>
+      <div id="optB" class="badge" style="font-size:16px; padding:10px 18px;">?</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row" style="justify-content:space-between;">
+      <h3 style="margin:0;">Sillas</h3>
+      <span id="aliveCount" class="badge"></span>
+    </div>
+    <div id="seats" class="seats" style="margin-top:10px;"></div>
+  </div>
+
+  <div class="pot-box" style="margin-top:16px;" id="potBox">
+    💰 Pozo: <span id="potValue">0</span>
+  </div>
+
+</div>
+
+<script src="/static/screen.js"></script>
+</body>
+</html>
